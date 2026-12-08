@@ -40,6 +40,7 @@
 .pj-cmd-trigger { display: inline-flex; align-items: center; gap: var(--pj-space-2); min-height: var(--pj-layout-touch-target); padding: 0 var(--pj-space-3); border: 1px solid var(--pj-border); border-radius: var(--pj-radius-sm); background: var(--pj-surface); color: var(--pj-text); font: inherit; font-size: var(--pj-text-sm); text-decoration: none; white-space: nowrap; cursor: pointer; }
 .pj-cmd-trigger:hover { background: var(--pj-surface-raised); text-decoration: none; }
 .pj-cmd-trigger svg { width: 18px; height: 18px; }
+.pj-topbar__publish { padding: 0 var(--pj-space-3); }
 .pj-kbd { border: 1px solid var(--pj-border-strong); border-radius: 4px; color: var(--pj-text-muted); padding: 0 4px; font-size: 11px; line-height: 16px; font-family: inherit; }
 .pj-content { width: 100%; max-width: calc(var(--pj-layout-content) + 50px); margin: 0 auto; padding: var(--pj-space-8) 25px 130px; }
 .pj-content--wide { max-width: calc(var(--pj-layout-content) + 50px); }
@@ -64,15 +65,16 @@
   .pj-topbar, .pj-dock, .pj-bottom-nav { background: var(--pj-surface); backdrop-filter: none; }
 }
 
-/* Sticky topbar (68px) + breathing room, so #anchor targets are not hidden under it. */
-html { scroll-padding-top: 92px; }
+/* Sticky topbar (68px) and floating dock (~81px) + breathing room, so scrolled-to targets are not hidden under them. */
+html { scroll-padding-top: 92px; scroll-padding-bottom: 96px; }
 
 /* Filters + results. Filters open in a dialog (.pj-dialog); details open in a modal (.pj-modal). */
 .pj-with-filters { display: block; }
 
 @media (max-width: 1023px) {
-  .pj-cmd-trigger .pj-cmd-trigger__label, .pj-cmd-trigger .pj-kbd { display: none; }
-  .pj-cmd-trigger { width: var(--pj-layout-touch-target); padding: 0; justify-content: center; }
+  .pj-cmd-trigger .pj-kbd { display: none; }
+  .pj-cmd-trigger .pj-cmd-trigger__label, .pj-topbar__publish .pj-topbar__publish-label { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .pj-cmd-trigger, .pj-topbar__publish { width: var(--pj-layout-touch-target); padding: 0; justify-content: center; }
   .pj-breadcrumbs { display: none; }
 }
 @media (max-width: 767px) {
@@ -80,6 +82,7 @@ html { scroll-padding-top: 92px; }
   .pj-topbar__brand .pj-wordmark { font-size: 23px; }
   .pj-topbar__actions { gap: var(--pj-space-1); }
   .pj-icon-btn.pj-back { display: inline-grid; }
+  .pj-topbar__publish { display: none; }
   .pj-dock { display: none; }
   .pj-bottom-nav { display: flex; width: min(380px, 94vw); justify-content: space-around; border-radius: 15px; bottom: max(8px, env(safe-area-inset-bottom)); }
   .pj-bottom-nav a { flex: 1 1 0; min-width: 0; padding: 4px 2px; font-size: 10.5px; }
