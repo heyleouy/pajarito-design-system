@@ -61,7 +61,7 @@
 .pj-bottom-nav a[aria-current="page"] { color: var(--pj-accent-text); }
 .pj-bottom-nav a .pj-count { position: absolute; top: 6px; left: calc(50% + 6px); min-width: 18px; height: 18px; font-size: 10px; }
 .pj-bottom-nav__publish svg { background: var(--pj-accent); color: var(--pj-on-accent); border-radius: var(--pj-radius-sm); padding: 5px; width: 30px !important; height: 30px !important; }
-.pj-back { display: none; }
+.pj-icon-btn.pj-back { display: none; }
 
 /* Sticky topbar (60px) + breathing room, so #anchor targets are not hidden under it. */
 html { scroll-padding-top: calc(var(--pj-topbar-h) + 24px); }
@@ -98,7 +98,7 @@ html { scroll-padding-top: calc(var(--pj-topbar-h) + 24px); }
   .pj-breadcrumbs li:not(:last-child) { display: none; }
   .pj-breadcrumbs li:last-child::before { content: '/'; color: var(--pj-border-strong); }
   .pj-topbar__actions .pj-btn--publish { display: none; }
-  .pj-back { display: inline-grid; }
+  .pj-icon-btn.pj-back { display: inline-grid; }
   .pj-content { padding: var(--pj-space-5) var(--pj-space-4) calc(var(--pj-layout-bottom-nav) + var(--pj-space-10) + env(safe-area-inset-bottom)); }
   .pj-page-head { margin-bottom: var(--pj-space-5); }
   .pj-bottom-nav { display: grid; }
