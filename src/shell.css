@@ -71,7 +71,8 @@ html { scroll-padding-top: 88px; }
 }
 @media (max-width: 767px) {
   .pj-nav, .pj-user-menu, .pj-topbar__publish { display: none; }
-  .pj-topbar { position: sticky; top: 0; height: 59px; margin: 0; padding: 0 var(--pj-space-3); padding-top: env(safe-area-inset-top); border-width: 0 0 1px; border-radius: 0; box-shadow: none; }
+  .pj-topbar { position: sticky; top: 0; height: 59px; margin: 0; padding: 0 var(--pj-space-3); padding-top: env(safe-area-inset-top); border-width: 0 0 1px; border-radius: 0; box-shadow: none; gap: var(--pj-space-2); }
+  .pj-topbar__lead { gap: var(--pj-space-1); }
   .pj-topbar__brand .pj-wordmark { font-size: 23px; }
   .pj-back { display: inline-grid; }
   .pj-command-trigger { width: 44px; min-height: 44px; }
