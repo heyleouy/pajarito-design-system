@@ -42,21 +42,24 @@ export interface ColorRoles {
   info: string;
   infoSurface: string;
   overlay: string;
+  /** Translucent chrome that floats over the window (Fluid Command). */
+  glass: string;
+  glassHighlight: string;
 }
 
 export const themes: Record<ThemeName, ColorRoles> = {
   // Dark is the initial visual reference (brief §4).
   dark: {
-    bg: brand.pacificMidnight,
-    surface: '#1B2B39',
-    surfaceRaised: brand.deepOcean,
-    surfaceSunken: '#0C1622',
-    surfaceAccent: '#203C40',
-    border: '#354957',
+    bg: '#0C131B',
+    surface: '#111D2B',
+    surfaceRaised: '#182630',
+    surfaceSunken: '#0C131B',
+    surfaceAccent: '#17313A',
+    border: '#233443',
     borderStrong: '#5F7988',
     text: brand.seaFoam,
     textMuted: '#A6BDC7',
-    textSubtle: '#8FA8B3',
+    textSubtle: '#8AA2AD',
     accent: brand.pacificMint,
     accentHover: '#97D8C6',
     onAccent: brand.pacificMidnight,
@@ -71,16 +74,18 @@ export const themes: Record<ThemeName, ColorRoles> = {
     successSurface: '#1E3A3A',
     info: '#9CC7DE',
     infoSurface: '#1D3242',
-    overlay: 'rgba(5, 10, 16, 0.72)',
+    overlay: 'rgba(6, 10, 14, 0.62)',
+    glass: 'rgba(24, 38, 48, 0.66)',
+    glassHighlight: 'rgba(233, 242, 244, 0.06)',
   },
   // Light roles are derived for contrast; the brand palette itself is unchanged.
   light: {
-    bg: '#F4F8F9',
+    bg: brand.seaFoam,
     surface: '#FFFFFF',
-    surfaceRaised: '#FFFFFF',
-    surfaceSunken: brand.seaFoam,
+    surfaceRaised: '#F5F8F8',
+    surfaceSunken: '#EDF3F4',
     surfaceAccent: '#E2F2ED',
-    border: '#CFDDE2',
+    border: '#DDE6E9',
     borderStrong: '#728995',
     text: brand.pacificMidnight,
     textMuted: '#3E5664',
@@ -99,7 +104,9 @@ export const themes: Record<ThemeName, ColorRoles> = {
     successSurface: '#E2F2ED',
     info: '#1F5878',
     infoSurface: '#E4F0F7',
-    overlay: 'rgba(17, 29, 43, 0.48)',
+    overlay: 'rgba(17, 29, 43, 0.32)',
+    glass: 'rgba(255, 255, 255, 0.72)',
+    glassHighlight: 'rgba(255, 255, 255, 0.8)',
   },
 };
 
@@ -149,7 +156,7 @@ export const space = {
   20: '80px',
 } as const;
 
-export const radius = { sm: '8px', md: '12px', lg: '16px', pill: '999px' } as const;
+export const radius = { sm: '8px', md: '12px', lg: '18px', pill: '999px' } as const;
 
 export const font = {
   brand: "'Manrope Variable', Manrope, 'Inter Variable', Inter, system-ui, sans-serif",
