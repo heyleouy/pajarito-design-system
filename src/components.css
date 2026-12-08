@@ -170,18 +170,21 @@ img, svg { display: block; max-width: 100%; }
 .pj-tab[aria-current="page"], .pj-tab[aria-selected="true"] { color: var(--pj-text); background: var(--pj-surface-accent); }
 
 /* ---------- Demand card ---------- */
-.pj-demand { display: grid; gap: var(--pj-space-2); padding: var(--pj-space-3) var(--pj-space-4); background: transparent; border: 1px solid transparent; border-radius: var(--pj-radius-md); color: inherit; text-decoration: none; position: relative; transition: border-color var(--pj-motion-fast), background var(--pj-motion-fast); }
+.pj-demand { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--pj-space-3); row-gap: 2px; align-items: baseline; padding: var(--pj-space-3) var(--pj-space-4); background: transparent; border: 1px solid transparent; border-radius: var(--pj-radius-lg); color: inherit; text-decoration: none; position: relative; transition: border-color var(--pj-motion-fast), background var(--pj-motion-fast); }
 .pj-demand:hover { background: var(--pj-surface-raised); text-decoration: none; }
 .pj-demand[aria-current="true"] { border-color: color-mix(in srgb, var(--pj-accent) 55%, transparent); background: var(--pj-surface-accent); }
-.pj-demand__meta { display: flex; justify-content: space-between; align-items: center; gap: var(--pj-space-3); font-size: var(--pj-text-xs); color: var(--pj-text-subtle); font-family: var(--pj-font-mono); letter-spacing: 0.02em; }
-.pj-demand__meta .pj-badge { font-family: var(--pj-font-ui); }
-.pj-demand__title { display: flex; justify-content: space-between; align-items: baseline; gap: var(--pj-space-4); flex-wrap: wrap; }
-.pj-demand__title h3 { font-size: var(--pj-text-md); line-height: var(--pj-leading-md); font-family: var(--pj-font-brand); font-weight: var(--pj-weight-semibold); letter-spacing: -0.01em; }
-.pj-demand__budget { font-size: var(--pj-text-md); color: var(--pj-text); }
-.pj-demand__facts { display: flex; flex-wrap: wrap; gap: var(--pj-space-2) var(--pj-space-4); }
-.pj-demand__foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; row-gap: var(--pj-space-1); gap: var(--pj-space-3); font-size: var(--pj-text-xs); color: var(--pj-text-subtle); }
+.pj-demand__meta { grid-column: 1; display: flex; align-items: center; gap: var(--pj-space-2); min-width: 0; font-size: var(--pj-text-xs); color: var(--pj-text-subtle); font-family: var(--pj-font-mono); letter-spacing: 0.02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pj-demand__meta .pj-badge { font-family: var(--pj-font-ui); height: 20px; }
+.pj-demand[aria-current="true"] .pj-demand__meta { color: var(--pj-accent-text); font-weight: var(--pj-weight-semibold); }
+.pj-demand__title { grid-column: 1 / -1; min-width: 0; }
+.pj-demand__title :is(h2, h3) { margin: 0; font-size: var(--pj-text-md); line-height: var(--pj-leading-md); font-family: var(--pj-font-brand); font-weight: var(--pj-weight-semibold); letter-spacing: -0.01em; }
+.pj-demand__title a { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pj-demand__budget { grid-column: 2; grid-row: 1; justify-self: end; font-size: var(--pj-text-sm); font-weight: var(--pj-weight-semibold); color: var(--pj-text); white-space: nowrap; }
+.pj-demand__facts { grid-column: 1; margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--pj-text-xs); color: var(--pj-text-muted); min-width: 0; }
+.pj-demand__facts svg { display: inline-block; width: 13px; height: 13px; vertical-align: -2px; margin-right: var(--pj-space-2); color: var(--pj-text-subtle); }
+.pj-demand__foot { grid-column: 2; justify-self: end; max-width: 9rem; overflow: hidden; text-overflow: ellipsis; font-size: var(--pj-text-xs); color: var(--pj-text-subtle); white-space: nowrap; }
 .pj-demand--closed { opacity: 0.85; }
-.pj-demand--closed .pj-demand__budget, .pj-demand--closed h3 { color: var(--pj-text-muted); }
+.pj-demand--closed .pj-demand__budget, .pj-demand--closed .pj-demand__title { color: var(--pj-text-muted); }
 .pj-demand a.pj-demand__link::after { content: ''; position: absolute; inset: 0; border-radius: inherit; }
 .pj-demand a.pj-demand__link { color: inherit; text-decoration: none; }
 .pj-demand a.pj-demand__link:focus-visible { outline: none; }
