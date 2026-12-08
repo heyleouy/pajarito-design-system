@@ -23,7 +23,7 @@
 .pj-nav__label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .pj-sidebar .pj-nav__link svg { display: none; }
 
-.pj-publish { display: inline-flex; align-items: center; gap: var(--pj-space-2); min-height: 36px; padding: 0 var(--pj-space-3); border-radius: var(--pj-radius-pill); color: var(--pj-text-muted); text-decoration: none; font-size: 13px; font-weight: var(--pj-weight-medium); }
+.pj-publish { display: inline-flex; align-items: center; gap: var(--pj-space-2); min-height: 36px; padding: 0 var(--pj-space-3); border-radius: var(--pj-radius-pill); color: var(--pj-text-muted); text-decoration: none; font-size: 13px; font-weight: var(--pj-weight-medium); white-space: nowrap; }
 .pj-publish:hover, .pj-publish[aria-current="page"] { background: var(--pj-surface-raised); color: var(--pj-text); text-decoration: none; }
 .pj-publish svg { width: 15px; height: 15px; }
 .pj-kbd { display: inline-flex; align-items: center; justify-content: center; min-width: 20px; height: 18px; padding: 0 5px; border-radius: 5px; background: color-mix(in srgb, var(--pj-text-muted) 14%, transparent); color: var(--pj-text-muted); font: 500 11px/1 var(--pj-font-ui); }
@@ -67,6 +67,16 @@ html { scroll-padding-top: 84px; }
 @media (max-width: 1023px) {
   .pj-content { padding: var(--pj-space-6) var(--pj-space-6) var(--pj-space-12); }
   .pj-publish .pj-kbd { display: none; }
+}
+/* Up to 1199px the capsule keeps every label, so Publish drops to its icon (name kept for AT) and, on tablet, the brand to its isotype. */
+@media (min-width: 768px) and (max-width: 1199px) {
+  .pj-topbar { grid-template-columns: auto 1fr auto; gap: var(--pj-space-3); }
+  .pj-topbar .pj-sidebar { justify-self: center; }
+  .pj-publish { justify-content: center; min-width: 36px; padding: 0; }
+  .pj-publish > span { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
+@media (min-width: 768px) and (max-width: 1023px) {
+  .pj-topbar__brand .pj-wordmark { display: none; }
 }
 @media (max-width: 767px) {
   .pj-topbar { display: flex; justify-content: space-between; padding: var(--pj-space-2) var(--pj-space-4); padding-top: max(var(--pj-space-2), env(safe-area-inset-top)); }
