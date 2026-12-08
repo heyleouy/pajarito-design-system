@@ -22,8 +22,18 @@ export interface ColorRoles {
   surfaceRaised: string;
   surfaceSunken: string;
   surfaceAccent: string;
+  /** Sidebar and quiet panels (Quiet Data: the one step darker/lighter than bg). */
+  side: string;
+  /** Hairline between rows and panels. */
   border: string;
+  /** Slightly firmer hairline (row separators on hover, overlay rings). */
+  borderMid: string;
   borderStrong: string;
+  /** Hover wash for rows and nav. */
+  hover: string;
+  /** Primary action fill (neutral, inverted text colour). Colour is reserved for state. */
+  cta: string;
+  onCta: string;
   text: string;
   textMuted: string;
   textSubtle: string;
@@ -48,22 +58,27 @@ export const themes: Record<ThemeName, ColorRoles> = {
   // Dark is the initial visual reference (brief §4).
   dark: {
     bg: brand.pacificMidnight,
-    surface: '#1B2B39',
-    surfaceRaised: brand.deepOcean,
-    surfaceSunken: '#0C1622',
-    surfaceAccent: '#203C40',
-    border: '#354957',
+    surface: brand.pacificMidnight,
+    surfaceRaised: '#182630',
+    surfaceSunken: '#0C131B',
+    surfaceAccent: '#192B36',
+    side: '#0C131B',
+    border: 'rgba(166, 189, 199, 0.09)',
+    borderMid: 'rgba(166, 189, 199, 0.16)',
     borderStrong: '#5F7988',
+    hover: 'rgba(166, 189, 199, 0.05)',
+    cta: brand.seaFoam,
+    onCta: brand.pacificMidnight,
     text: brand.seaFoam,
     textMuted: '#A6BDC7',
-    textSubtle: '#8FA8B3',
+    textSubtle: '#7F97A2',
     accent: brand.pacificMint,
     accentHover: '#97D8C6',
     onAccent: brand.pacificMidnight,
     accentText: brand.pacificMint,
     brandMark: brand.pacificMint,
     focus: brand.pacificMint,
-    warning: '#E6BD66',
+    warning: '#E7B86A',
     warningSurface: '#3A3326',
     danger: '#E7A8A8',
     dangerSurface: '#3B2D32',
@@ -75,16 +90,21 @@ export const themes: Record<ThemeName, ColorRoles> = {
   },
   // Light roles are derived for contrast; the brand palette itself is unchanged.
   light: {
-    bg: '#F4F8F9',
+    bg: '#FFFFFF',
     surface: '#FFFFFF',
-    surfaceRaised: '#FFFFFF',
-    surfaceSunken: brand.seaFoam,
-    surfaceAccent: '#E2F2ED',
-    border: '#CFDDE2',
+    surfaceRaised: '#F5F8F8',
+    surfaceSunken: '#F5F8F8',
+    surfaceAccent: '#EAF5F2',
+    side: '#F5F8F8',
+    border: 'rgba(17, 29, 43, 0.07)',
+    borderMid: 'rgba(17, 29, 43, 0.13)',
     borderStrong: '#728995',
+    hover: 'rgba(17, 29, 43, 0.03)',
+    cta: brand.pacificMidnight,
+    onCta: '#FFFFFF',
     text: brand.pacificMidnight,
     textMuted: '#3E5664',
-    textSubtle: '#566E7B',
+    textSubtle: '#5F7581',
     accent: '#1F6B5C',
     accentHover: '#185649',
     onAccent: '#FFFFFF',
@@ -120,6 +140,12 @@ export const contrastPairs: Array<[keyof ColorRoles, keyof ColorRoles, number]> 
   ['accentText', 'surfaceAccent', 4.5],
   ['onAccent', 'accent', 4.5],
   ['onAccent', 'accentHover', 4.5],
+  ['onCta', 'cta', 4.5],
+  ['text', 'side', 4.5],
+  ['textMuted', 'side', 4.5],
+  ['textSubtle', 'side', 4.5],
+  ['textMuted', 'surfaceAccent', 4.5],
+  ['textSubtle', 'surfaceRaised', 4.5],
   ['warning', 'warningSurface', 4.5],
   ['danger', 'dangerSurface', 4.5],
   ['success', 'successSurface', 4.5],
@@ -149,7 +175,8 @@ export const space = {
   20: '80px',
 } as const;
 
-export const radius = { sm: '8px', md: '12px', lg: '16px', pill: '999px' } as const;
+/** Quiet Data: small, nearly square corners; pill only for switches and status dots. */
+export const radius = { sm: '6px', md: '8px', lg: '12px', pill: '999px' } as const;
 
 export const font = {
   brand: "'Manrope Variable', Manrope, 'Inter Variable', Inter, system-ui, sans-serif",
@@ -162,23 +189,23 @@ export const font = {
 export const text = {
   xs: ['12px', '16px'],
   sm: ['13px', '20px'],
-  base: ['15px', '24px'],
+  base: ['13px', '20px'],
   md: ['16px', '24px'],
-  lg: ['18px', '28px'],
-  xl: ['20px', '28px'],
-  '2xl': ['24px', '32px'],
-  '3xl': ['30px', '36px'],
-  '4xl': ['38px', '44px'],
-  '5xl': ['52px', '56px'],
+  lg: ['15px', '22px'],
+  xl: ['18px', '26px'],
+  '2xl': ['22px', '28px'],
+  '3xl': ['28px', '34px'],
+  '4xl': ['34px', '40px'],
+  '5xl': ['48px', '52px'],
 } as const;
 
 export const weight = { regular: 400, medium: 500, semibold: 600, bold: 700 } as const;
 
 export const motion = {
-  fast: '120ms',
-  base: '180ms',
-  slow: '240ms',
-  ease: 'cubic-bezier(0.2, 0, 0, 1)',
+  fast: '100ms',
+  base: '150ms',
+  slow: '200ms',
+  ease: 'cubic-bezier(0.23, 1, 0.32, 1)',
 } as const;
 
 export const breakpoints = {
@@ -193,7 +220,7 @@ export const breakpoints = {
 } as const;
 
 export const layout = {
-  sidebar: '248px',
+  sidebar: '232px',
   rail: '76px',
   bottomNav: '64px',
   content: '1200px',
