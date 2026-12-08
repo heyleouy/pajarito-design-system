@@ -47,13 +47,13 @@ export interface ColorRoles {
 export const themes: Record<ThemeName, ColorRoles> = {
   // Dark is the initial visual reference (brief §4).
   dark: {
-    bg: brand.pacificMidnight,
-    surface: '#1B2B39',
-    surfaceRaised: brand.deepOcean,
-    surfaceSunken: '#0C1622',
-    surfaceAccent: '#203C40',
-    border: '#354957',
-    borderStrong: '#5F7988',
+    bg: '#0C131B',
+    surface: brand.pacificMidnight,
+    surfaceRaised: '#182630',
+    surfaceSunken: '#080E14',
+    surfaceAccent: '#1B4640',
+    border: '#263B47',
+    borderStrong: '#6E828C',
     text: brand.seaFoam,
     textMuted: '#A6BDC7',
     textSubtle: '#8FA8B3',
@@ -75,22 +75,22 @@ export const themes: Record<ThemeName, ColorRoles> = {
   },
   // Light roles are derived for contrast; the brand palette itself is unchanged.
   light: {
-    bg: '#F4F8F9',
+    bg: '#F5F8F8',
     surface: '#FFFFFF',
     surfaceRaised: '#FFFFFF',
-    surfaceSunken: brand.seaFoam,
-    surfaceAccent: '#E2F2ED',
-    border: '#CFDDE2',
-    borderStrong: '#728995',
+    surfaceSunken: '#EFF4F5',
+    surfaceAccent: '#DDEFEA',
+    border: '#C2D2D6',
+    borderStrong: '#6E7A75',
     text: brand.pacificMidnight,
     textMuted: '#3E5664',
     textSubtle: '#566E7B',
-    accent: '#1F6B5C',
-    accentHover: '#185649',
+    accent: '#006858',
+    accentHover: '#004D41',
     onAccent: '#FFFFFF',
-    accentText: '#1C6455',
+    accentText: '#006858',
     brandMark: brand.oceanTeal,
-    focus: '#1F6B5C',
+    focus: '#006858',
     warning: '#7E5200',
     warningSurface: '#FBF0D9',
     danger: '#A33A3A',
@@ -149,12 +149,13 @@ export const space = {
   20: '80px',
 } as const;
 
-export const radius = { sm: '8px', md: '12px', lg: '16px', pill: '999px' } as const;
+export const radius = { sm: '8px', md: '12px', lg: '16px', xl: '20px', pill: '999px' } as const;
 
 export const font = {
   brand: "'Manrope Variable', Manrope, 'Inter Variable', Inter, system-ui, sans-serif",
   ui: "'Inter Variable', Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif",
   zh: "'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif",
+  // Concept uses JetBrains Mono, which is not in the lockfile: closest available is the system mono stack.
   mono: "ui-monospace, 'SF Mono', Menlo, Consolas, monospace",
 } as const;
 
@@ -162,7 +163,7 @@ export const font = {
 export const text = {
   xs: ['12px', '16px'],
   sm: ['13px', '20px'],
-  base: ['15px', '24px'],
+  base: ['14px', '22px'],
   md: ['16px', '24px'],
   lg: ['18px', '28px'],
   xl: ['20px', '28px'],
