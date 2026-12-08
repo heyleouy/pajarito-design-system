@@ -30,7 +30,7 @@
 
 .pj-main { min-width: 0; display: flex; flex-direction: column; }
 .pj-topbar { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; justify-content: space-between; gap: var(--pj-space-3); min-height: 48px; padding: 0 var(--pj-space-5); border-bottom: 1px solid var(--pj-border); background: var(--pj-bg); }
-.pj-topbar__brand { display: none; align-items: center; gap: var(--pj-space-2); text-decoration: none; color: var(--pj-text); }
+.pj-topbar .pj-topbar__brand { display: none; align-items: center; gap: var(--pj-space-2); text-decoration: none; color: var(--pj-text); }
 .pj-topbar__brand img { width: 22px; }
 .pj-topbar__brand .pj-wordmark { font-size: 17px; }
 .pj-breadcrumbs { display: flex; align-items: center; gap: var(--pj-space-2); font-size: var(--pj-text-sm); color: var(--pj-text-subtle); min-width: 0; list-style: none; margin: 0; padding: 0; }
@@ -54,7 +54,7 @@
 .pj-bottom-nav a[aria-current="page"] { color: var(--pj-text); }
 .pj-bottom-nav a .pj-count { position: absolute; top: 6px; left: calc(50% + 6px); min-width: 16px; height: 16px; border-radius: 999px; background: var(--pj-accent); color: var(--pj-on-accent); font-size: 10px; display: grid; place-items: center; }
 .pj-bottom-nav__publish svg { background: var(--pj-cta); color: var(--pj-on-cta); border-radius: var(--pj-radius-sm); padding: 5px; width: 28px !important; height: 28px !important; }
-.pj-back { display: none; }
+.pj-icon-btn.pj-back { display: none; }
 
 /* Sticky topbar (60px) + breathing room, so #anchor targets are not hidden under it. */
 html { scroll-padding-top: 72px; }
@@ -85,9 +85,9 @@ html { scroll-padding-top: 72px; }
   .pj-shell { display: block; }
   .pj-sidebar { display: none; }
   .pj-topbar { padding: 0 var(--pj-space-4); padding-top: env(safe-area-inset-top); min-height: 52px; }
-  .pj-topbar__brand { display: inline-flex; }
+  .pj-topbar .pj-topbar__brand { display: inline-flex; }
   .pj-breadcrumbs { display: none; }
-  .pj-back { display: inline-grid; }
+  .pj-icon-btn.pj-back { display: inline-grid; }
   .pj-content { padding: var(--pj-space-5) var(--pj-space-4) calc(var(--pj-layout-bottom-nav) + var(--pj-space-10) + env(safe-area-inset-bottom)); }
   .pj-page-head { margin-bottom: var(--pj-space-5); }
   .pj-bottom-nav { display: grid; }
