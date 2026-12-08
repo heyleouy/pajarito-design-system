@@ -1,0 +1,317 @@
+---
+/**
+ * pajarito design system showcase. Everything renders from the published package:
+ * tokens (src/tokens.ts) and CSS (dist/pajarito.css). Contrast ratios are computed live
+ * from the same tokens the unit tests check.
+ */
+import '@fontsource-variable/inter';
+import '@fontsource-variable/manrope';
+import '@fontsource/noto-sans-sc/400.css';
+import '@fontsource/noto-sans-sc/700.css';
+import '../../../dist/pajarito.css';
+import { brand, breakpoints, contrastPairs, layout, radius, space, text, themes, type ColorRoles } from '../../../src/tokens';
+import { contrast } from '../../../src/contrast';
+import isoDark from '../../../dist/brand/isotype-primary-transparent.svg?url';
+import isoLight from '../../../dist/brand/isotype-light-transparent.svg?url';
+import appIcon from '../../../dist/brand/app-icon-primary-background.svg?url';
+import Search from '@lucide/astro/icons/search';
+import MapPin from '@lucide/astro/icons/map-pin';
+import Bed from '@lucide/astro/icons/bed-double';
+import Target from '@lucide/astro/icons/target';
+import Lock from '@lucide/astro/icons/lock';
+import EyeOff from '@lucide/astro/icons/eye-off';
+import Shield from '@lucide/astro/icons/shield-check';
+import Inbox from '@lucide/astro/icons/inbox';
+import Alert from '@lucide/astro/icons/triangle-alert';
+import Plus from '@lucide/astro/icons/plus';
+import House from '@lucide/astro/icons/house';
+import Compass from '@lucide/astro/icons/compass';
+import Send from '@lucide/astro/icons/send';
+import User from '@lucide/astro/icons/user-round';
+import Check from '@lucide/astro/icons/circle-check';
+
+const roles = Object.keys(themes.dark) as (keyof ColorRoles)[];
+const ratio = (t: 'dark' | 'light', a: keyof ColorRoles, b: keyof ColorRoles) => contrast(themes[t][a], themes[t][b]);
+const sections = ['brand', 'color', 'contrast', 'type', 'space', 'buttons', 'forms', 'status', 'cards', 'interaction', 'feedback', 'data', 'overlays', 'navigation'];
+---
+<!doctype html>
+<html lang="es-UY">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark light" />
+    <link rel="icon" type="image/svg+xml" href={appIcon} />
+    <title>pajarito · design system</title>
+    <style>
+  .iso-light { display: none; }
+  :root[data-theme='light'] .iso-dark { display: none; }
+  :root[data-theme='light'] .iso-light { display: inline; }
+  @media (prefers-color-scheme: light) {
+    :root:not([data-theme='dark']) .iso-dark { display: none; }
+    :root:not([data-theme='dark']) .iso-light { display: inline; }
+  }
+
+      .ds { max-width: 1200px; margin: 0 auto; padding: var(--pj-space-8) var(--pj-space-5) var(--pj-space-20); display: grid; gap: var(--pj-space-16); }
+      .ds-head { display: flex; justify-content: space-between; align-items: center; gap: var(--pj-space-4); flex-wrap: wrap; }
+      .ds-toc { display: flex; flex-wrap: wrap; gap: var(--pj-space-2); font-size: var(--pj-text-sm); }
+      .ds section { display: grid; gap: var(--pj-space-5); scroll-margin-top: var(--pj-space-6); }
+      .ds h2 { font-size: var(--pj-text-2xl); }
+      .ds h3 { font-size: var(--pj-text-lg); }
+      .grid { display: grid; gap: var(--pj-space-4); grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+      .swatch { border: 1px solid var(--pj-border); border-radius: var(--pj-radius-md); overflow: hidden; background: var(--pj-surface); }
+      .swatch > div:first-child { height: 72px; }
+      .swatch > div:last-child { padding: var(--pj-space-3); display: grid; gap: 2px; font-size: var(--pj-text-xs); }
+      .role { display: grid; grid-template-columns: 28px 1fr auto auto; gap: var(--pj-space-3); align-items: center; font-size: var(--pj-text-sm); padding: 6px 0; border-bottom: 1px solid var(--pj-border); }
+      .chip-c { width: 28px; height: 28px; border-radius: 6px; border: 1px solid var(--pj-border-strong); }
+      .brandrow { display: flex; gap: var(--pj-space-6); flex-wrap: wrap; align-items: center; }
+      .brandtile { display: grid; place-items: center; gap: var(--pj-space-3); padding: var(--pj-space-6); border-radius: var(--pj-radius-lg); min-width: 220px; }
+      .brandtile img { width: 96px; }
+      .typerow { display: grid; grid-template-columns: 120px 1fr; gap: var(--pj-space-4); align-items: baseline; border-bottom: 1px solid var(--pj-border); padding-bottom: var(--pj-space-3); }
+      .bar { height: 16px; background: var(--pj-accent); border-radius: 4px; }
+      .twocol { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: var(--pj-space-5); }
+      .demo-shell { border: 1px solid var(--pj-border); border-radius: var(--pj-radius-md); overflow: hidden; display: grid; grid-template-columns: 180px 1fr; min-height: 220px; }
+      .demo-shell .pj-sidebar { position: static; height: auto; }
+      .demo-bottom { position: relative; border: 1px solid var(--pj-border); border-radius: var(--pj-radius-md); width: 360px; max-width: 100%; height: 200px; overflow: hidden; background: var(--pj-bg); }
+      .demo-bottom .pj-bottom-nav { display: grid; position: absolute; padding-bottom: 0; height: var(--pj-layout-bottom-nav); }
+      table.ct td, table.ct th { font-size: var(--pj-text-sm); }
+    </style>
+  </head>
+  <body class="pj-body">
+    <a class="pj-skip-link" href="#main">Saltar al contenido</a>
+    <main id="main" class="ds">
+      <header class="ds-head">
+        <div class="pj-row" style="--pj-row-gap: var(--pj-space-3)">
+          <img src={isoDark} alt="" width="40" class="iso-dark" /><img src={isoLight} alt="" width="40" class="iso-light" />
+          <div>
+            <span class="pj-wordmark" style="font-size: 28px">pajarito</span>
+            <p class="pj-muted">Design system · Pacific · v0.1</p>
+          </div>
+        </div>
+        <div class="pj-segmented" role="group" aria-label="Tema">
+          <button class="pj-btn pj-btn--sm" type="button" data-set-theme="system" aria-pressed="true">Sistema</button>
+          <button class="pj-btn pj-btn--sm" type="button" data-set-theme="dark" aria-pressed="false">Oscuro</button>
+          <button class="pj-btn pj-btn--sm" type="button" data-set-theme="light" aria-pressed="false">Claro</button>
+        </div>
+      </header>
+      <nav class="ds-toc" aria-label="Secciones">{sections.map((s) => <a href={`#${s}`}>{s}</a>)}</nav>
+
+      <section id="brand" aria-labelledby="h-brand">
+        <h2 id="h-brand">Marca</h2>
+        <p class="pj-muted">Isotipo provisto (sin modificar), wordmark en minúsculas en Manrope. Slogans: «Me lo contó un pajarito» / «A little bird told me».</p>
+        <div class="brandrow">
+          <div class="brandtile" style={`background:${brand.pacificMidnight}`}><img src={isoDark} alt="Isotipo sobre Pacific Midnight" /><span class="pj-wordmark" style={`color:${brand.seaFoam}`}>pajarito</span></div>
+          <div class="brandtile" style={`background:${brand.seaFoam}`}><img src={isoLight} alt="Isotipo sobre Sea Foam" /><span class="pj-wordmark" style={`color:${brand.pacificMidnight}`}>pajarito</span></div>
+          <div class="brandtile"><img src={appIcon} alt="Ícono de app" style="border-radius: 22%" /><span class="pj-subtle">App icon</span></div>
+        </div>
+      </section>
+
+      <section id="color" aria-labelledby="h-color">
+        <h2 id="h-color">Color</h2>
+        <h3>Paleta de marca (fija)</h3>
+        <div class="grid">
+          {Object.entries(brand).map(([name, hex]) => (
+            <div class="swatch"><div style={`background:${hex}`}></div><div><b>{name}</b><code class="pj-mono">{hex}</code></div></div>
+          ))}
+        </div>
+        <h3>Roles semánticos</h3>
+        <div class="twocol">
+          {(['dark', 'light'] as const).map((th) => (
+            <div class="pj-card">
+              <h4 class="pj-eyebrow">{th === 'dark' ? 'Oscuro (default)' : 'Claro'}</h4>
+              {roles.map((r) => (
+                <div class="role"><span class="chip-c" style={`background:${themes[th][r]}`}></span><span>{r}</span><code class="pj-mono pj-subtle">--pj-{r.replace(/[A-Z]/g, (m) => '-' + m.toLowerCase())}</code><code class="pj-mono">{themes[th][r]}</code></div>
+              ))}
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section id="contrast" aria-labelledby="h-contrast">
+        <h2 id="h-contrast">Contraste (WCAG 2.2 AA)</h2>
+        <p class="pj-muted">Calculado desde los tokens. Texto ≥ 4.5:1; componentes de interfaz y foco ≥ 3:1. Los mismos pares fallan el build si bajan del mínimo (src/tokens.test.ts).</p>
+        <div class="pj-table-wrap pj-card pj-card--flush">
+          <table class="pj-table ct">
+            <thead><tr><th scope="col">Primer plano</th><th scope="col">Fondo</th><th scope="col">Mínimo</th><th scope="col">Oscuro</th><th scope="col">Claro</th></tr></thead>
+            <tbody>
+              {contrastPairs.map(([fg, bg, min]) => (
+                <tr>
+                  <td><code class="pj-mono">{fg}</code></td><td><code class="pj-mono">{bg}</code></td><td class="pj-num">{min}:1</td>
+                  {(['dark', 'light'] as const).map((th) => {
+                    const r = ratio(th, fg, bg);
+                    return <td class="pj-num"><span class:list={['pj-badge', r >= min ? 'pj-badge--active' : 'pj-badge--danger']}>{r.toFixed(2)}:1 {r >= min ? 'pasa' : 'falla'}</span></td>;
+                  })}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="type" aria-labelledby="h-type">
+        <h2 id="h-type">Tipografía</h2>
+        <p class="pj-muted">Manrope (marca y titulares), Inter (interfaz), Noto Sans SC (chino simplificado). Cifras tabulares para montos.</p>
+        {Object.entries(text).map(([k, [size, lh]]) => (
+          <div class="typerow"><code class="pj-mono pj-subtle">{k} · {size}/{lh}</code><span style={`font-size:${size};line-height:${lh}`}>Apartamento en Parque Miramar</span></div>
+        ))}
+        <div class="typerow"><code class="pj-mono pj-subtle">brand</code><span style="font-family: var(--pj-font-brand); font-size: 32px; font-weight: 700">Me lo contó un pajarito</span></div>
+        <div class="typerow"><code class="pj-mono pj-subtle">zh</code><span lang="zh-CN" style="font-family: var(--pj-font-zh); font-size: 20px">在 Parque Miramar 寻找公寓 · 预算 300,000 美元</span></div>
+        <div class="typerow"><code class="pj-mono pj-subtle">money</code><span class="pj-money" style="font-size: 28px">US$ 300.000 · US$ 1.250.000</span></div>
+      </section>
+
+      <section id="space" aria-labelledby="h-space">
+        <h2 id="h-space">Espaciado, radios y breakpoints</h2>
+        <div class="twocol">
+          <div class="pj-card pj-stack">
+            {Object.entries(space).map(([k, v]) => <div class="pj-row" style="flex-wrap: nowrap"><code class="pj-mono" style="width: 80px">{k} · {v}</code><div class="bar" style={`width:${v}`}></div></div>)}
+          </div>
+          <div class="pj-card pj-stack">
+            <div class="pj-row">{Object.entries(radius).map(([k, v]) => <div style={`width:72px;height:72px;border:2px solid var(--pj-accent);border-radius:${v};display:grid;place-items:center`}><small>{k}</small></div>)}</div>
+            <dl class="pj-dl">
+              {Object.entries(breakpoints).map(([k, v]) => <div><dt>{k}</dt><dd class="pj-num">{String(v)}</dd></div>)}
+              {Object.entries(layout).map(([k, v]) => <div><dt>layout.{k}</dt><dd class="pj-num">{String(v)}</dd></div>)}
+            </dl>
+          </div>
+        </div>
+      </section>
+
+      <section id="buttons" aria-labelledby="h-buttons">
+        <h2 id="h-buttons">Botones</h2>
+        <div class="pj-row">
+          <button class="pj-btn pj-btn--primary" type="button"><Plus size={20} />Publicar pedido</button>
+          <button class="pj-btn" type="button">Secundario</button>
+          <button class="pj-btn pj-btn--ghost" type="button">Fantasma</button>
+          <button class="pj-btn pj-btn--danger" type="button">Rechazar</button>
+          <button class="pj-btn pj-btn--primary" type="button" aria-busy="true">Enviando</button>
+          <button class="pj-btn" type="button" disabled>Deshabilitado</button>
+          <button class="pj-btn pj-btn--sm" type="button">Pequeño</button>
+          <button class="pj-icon-btn" type="button" aria-label="Buscar"><Search size={20} /></button>
+        </div>
+      </section>
+
+      <section id="forms" aria-labelledby="h-forms">
+        <h2 id="h-forms">Formularios</h2>
+        <div class="pj-card pj-form-grid">
+          <div class="pj-field"><label class="pj-label" for="f1">Barrio</label><input class="pj-input" id="f1" value="Parque Miramar" /><p class="pj-hint">Ayuda contextual.</p></div>
+          <div class="pj-field"><label class="pj-label" for="f2">Presupuesto hasta</label><div class="pj-input-group pj-input-group--currency"><select class="pj-select" aria-label="Moneda"><option>USD</option><option>UYU</option></select><input class="pj-input pj-num" id="f2" value="300000" /></div></div>
+          <div class="pj-field"><label class="pj-label" for="f3">Con error</label><input class="pj-input" id="f3" aria-invalid="true" aria-describedby="f3e" value="099 123 456" /><p class="pj-error-text" id="f3e">Quitá teléfonos, emails o enlaces de contacto.</p></div>
+          <div class="pj-field"><label class="pj-label" for="f4">Requisitos <span class="pj-optional">(opcional)</span></label><textarea class="pj-textarea" id="f4" rows="3">Preferentemente con terraza.</textarea></div>
+          <div class="pj-field"><label class="pj-label" for="f5">Búsqueda</label><div class="pj-search"><Search size={20} /><input class="pj-input" id="f5" type="search" placeholder="Barrio, tipo o REQ-1042" /></div></div>
+          <fieldset class="pj-fieldset"><legend class="pj-label">Dormitorios</legend><div class="pj-segmented">{['Indistinto', '1', '2', '3', '4+'].map((b, i) => <label class="pj-choice"><input type="radio" name="beds" checked={i === 2} /><span>{b}</span></label>)}</div></fieldset>
+          <label class="pj-check"><input type="checkbox" checked /> Ocultar el pedido</label>
+        </div>
+      </section>
+
+      <section id="status" aria-labelledby="h-status">
+        <h2 id="h-status">Estados y etiquetas</h2>
+        <p class="pj-muted">El estado nunca se comunica solo con color: siempre lleva texto.</p>
+        <div class="pj-row">
+          <span class="pj-badge pj-badge--active">Activo</span><span class="pj-badge pj-badge--info">Propuesta enviada</span><span class="pj-badge pj-badge--pending">Esperando aceptación</span>
+          <span class="pj-badge pj-badge--success">Conexión aceptada</span><span class="pj-badge pj-badge--danger">Rechazada</span><span class="pj-badge pj-badge--neutral">Cerrado</span>
+          <span class="pj-count">3</span>
+        </div>
+        <ul class="pj-chips"><li><a class="pj-chip" href="#status">Pocitos ×</a></li><li><a class="pj-chip" href="#status">2 dormitorios ×</a></li></ul>
+        <nav class="pj-tabs" aria-label="Ejemplo de pestañas"><a class="pj-tab" href="#status" aria-current="page">Requieren acción <span class="pj-count">2</span></a><a class="pj-tab" href="#status">Recibidas</a><a class="pj-tab" href="#status">Enviadas</a></nav>
+      </section>
+
+      <section id="cards" aria-labelledby="h-cards">
+        <h2 id="h-cards">Tarjeta de pedido</h2>
+        <div class="twocol">
+          {[false, true].map((closed) => (
+            <article class:list={['pj-demand', { 'pj-demand--closed': closed }]}>
+              <div class="pj-demand__meta"><span class="pj-num">REQ-1042 · hace 2 h</span><span class:list={['pj-badge', closed ? 'pj-badge--neutral' : 'pj-badge--active']}>{closed ? 'Cerrado' : 'Activo'}</span></div>
+              <div class="pj-demand__title"><h3><a class="pj-demand__link" href="#cards">Apartamento en Parque Miramar</a></h3><span class="pj-demand__budget pj-money">Hasta US$ 300.000</span></div>
+              <div class="pj-demand__facts"><span class="pj-tag"><MapPin size={16} />Parque Miramar, Montevideo</span><span class="pj-tag"><Bed size={16} />2 dormitorios</span><span class="pj-tag"><Target size={16} />Residencia</span></div>
+              <div class="pj-demand__foot"><span class="pj-tag"><EyeOff size={14} />Cliente confidencial · Inmobiliaria</span><span>{closed ? 'Cerrado el 28 nov' : '3 propuestas'}</span></div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section id="interaction" aria-labelledby="h-interaction">
+        <h2 id="h-interaction">Interacción controlada</h2>
+        <ol class="pj-steps" aria-label="Ciclo de la propuesta">
+          <li class="pj-step" data-state="done">Propuesta</li><li class="pj-step" data-state="done">Interés</li><li class="pj-step" data-state="current" aria-current="step">Aceptación</li><li class="pj-step" data-state="todo">Conexión</li>
+        </ol>
+        <article class="pj-comment"><span class="pj-comment__label">Comentario 01 · Propuesta</span><p class="pj-comment__body">Tengo un apartamento de 2 dormitorios en Parque Miramar, listo para entregar.</p></article>
+        <article class="pj-comment pj-comment--mine"><span class="pj-comment__label">Comentario 02 · Respuesta</span><p class="pj-comment__body">Nos interesa. Coordinemos cuando se habilite el contacto.</p></article>
+      </section>
+
+      <section id="feedback" aria-labelledby="h-feedback">
+        <h2 id="h-feedback">Avisos, estados y carga</h2>
+        <div class="pj-stack">
+          <div class="pj-notice pj-notice--privacy"><Lock size={20} /><span>Los datos de contacto están protegidos hasta la aceptación mutua.</span></div>
+          <div class="pj-notice pj-notice--warning"><Alert size={20} /><span>El texto podría incluir un nombre propio.</span></div>
+          <div class="pj-notice pj-notice--danger"><Alert size={20} /><span>El texto parece incluir datos de contacto.</span></div>
+          <div class="pj-notice pj-notice--success"><Check size={20} /><span>Pedido publicado.</span></div>
+          <div class="pj-notice"><Shield size={20} /><span>Aviso informativo neutro.</span></div>
+        </div>
+        <div class="twocol">
+          <div class="pj-state"><Inbox size={20} /><h3>No encontramos pedidos con esos filtros</h3><p>Probá ampliar el presupuesto.</p><button class="pj-btn" type="button">Limpiar todo</button></div>
+          <div class="pj-state pj-state--permission"><Lock size={20} /><h3>No encontramos lo que buscás</h3><p>Puede que no exista o que no tengas permiso.</p></div>
+        </div>
+        <div class="pj-stack"><div class="pj-skeleton" style="height: 20px; width: 60%"></div><div class="pj-skeleton" style="height: 96px"></div></div>
+        <div class="pj-toast" style="position: static"><Check size={18} /><span>Cambios guardados.</span></div>
+      </section>
+
+      <section id="data" aria-labelledby="h-data">
+        <h2 id="h-data">Datos</h2>
+        <div class="pj-table-wrap pj-card pj-card--flush">
+          <table class="pj-table pj-table--stack">
+            <thead><tr><th scope="col">Profesional</th><th scope="col">Estado</th><th scope="col">Actividad</th></tr></thead>
+            <tbody>
+              <tr><th scope="row" data-label="Profesional">Profesional de ejemplo</th><td data-label="Estado"><span class="pj-badge pj-badge--active">Activa</span></td><td data-label="Actividad" class="pj-num">3 pedidos · 2 propuestas</td></tr>
+              <tr><th scope="row" data-label="Profesional">Otra cuenta</th><td data-label="Estado"><span class="pj-badge pj-badge--danger">Suspendida</span></td><td data-label="Actividad" class="pj-num">0 pedidos · 1 propuesta</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <dl class="pj-dl"><div><dt>Tu aceptación</dt><dd>Aceptada</dd></div><div><dt>Aceptación de la otra parte</dt><dd>Pendiente</dd></div></dl>
+        <div class="pj-row"><span class="pj-avatar">MR</span><span class="pj-avatar pj-avatar--anon"><EyeOff size={18} /></span><span class="pj-avatar pj-avatar--lg">DF</span></div>
+      </section>
+
+      <section id="overlays" aria-labelledby="h-overlays">
+        <h2 id="h-overlays">Diálogos y hojas</h2>
+        <div class="pj-row">
+          <button class="pj-btn" type="button" data-open="dlg">Abrir diálogo</button>
+          <button class="pj-btn" type="button" data-open="sheet">Abrir hoja (bottom sheet en móvil)</button>
+        </div>
+        <dialog class="pj-dialog" id="dlg" aria-labelledby="dlg-t">
+          <div class="pj-dialog__head"><h2 id="dlg-t">¿Aceptar la conexión?</h2></div>
+          <div class="pj-dialog__body"><p class="pj-muted">Cuando ambas partes acepten, cada una verá el contacto profesional de la otra.</p></div>
+          <div class="pj-dialog__foot"><button class="pj-btn pj-btn--ghost" type="button" data-close>Cancelar</button><button class="pj-btn pj-btn--primary" type="button" data-close>Aceptar conexión</button></div>
+        </dialog>
+        <dialog class="pj-dialog pj-sheet" id="sheet" aria-labelledby="sheet-t">
+          <div class="pj-dialog__head"><h2 id="sheet-t">Filtros</h2></div>
+          <div class="pj-dialog__body"><p class="pj-muted">En pantallas &lt; 768 px se muestra como hoja inferior.</p></div>
+          <div class="pj-dialog__foot"><button class="pj-btn pj-btn--primary" type="button" data-close>Ver resultados</button></div>
+        </dialog>
+      </section>
+
+      <section id="navigation" aria-labelledby="h-nav">
+        <h2 id="h-nav">Navegación</h2>
+        <p class="pj-muted">Sidebar ≥ 1280 px · sidebar compacta 1024–1279 · rail 768–1023 · navegación inferior &lt; 768 (Inicio, Descubrir, Publicar, Propuestas, Perfil).</p>
+        <div class="twocol">
+          <div class="demo-shell">
+            <aside class="pj-sidebar" aria-label="Ejemplo de sidebar">
+              <nav class="pj-nav" aria-label="Ejemplo">
+                <a class="pj-nav__link" href="#navigation" aria-current="page"><House size={20} /><span class="pj-nav__label">Inicio</span></a>
+                <a class="pj-nav__link" href="#navigation"><Compass size={20} /><span class="pj-nav__label">Descubrir</span></a>
+                <a class="pj-nav__link" href="#navigation"><Send size={20} /><span class="pj-nav__label">Propuestas</span><span class="pj-count">2</span></a>
+              </nav>
+            </aside>
+            <div style="padding: var(--pj-space-5)"><span class="pj-subtle">Contenido</span></div>
+          </div>
+          <div class="demo-bottom">
+            <nav class="pj-bottom-nav" aria-label="Ejemplo de navegación inferior">
+              <a href="#navigation" aria-current="page"><House size={20} /><span>Inicio</span></a>
+              <a href="#navigation"><Compass size={20} /><span>Descubrir</span></a>
+              <a href="#navigation" class="pj-bottom-nav__publish"><Plus size={20} /><span>Publicar</span></a>
+              <a href="#navigation"><Send size={20} /><span>Propuestas</span></a>
+              <a href="#navigation"><User size={20} /><span>Perfil</span></a>
+            </nav>
+          </div>
+        </div>
+      </section>
+    </main>
+    <script src="../scripts/theme.ts"></script>
+  </body>
+</html>

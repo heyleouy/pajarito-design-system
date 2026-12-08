@@ -1,0 +1,38 @@
+{
+  "name": "@pajarito/design-system",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "pajarito Pacific design tokens, CSS component library and showcase.",
+  "exports": {
+    ".": "./src/tokens.ts",
+    "./tokens": "./src/tokens.ts",
+    "./contrast": "./src/contrast.ts",
+    "./pajarito.css": "./dist/pajarito.css",
+    "./tokens.css": "./dist/tokens.css",
+    "./tokens.json": "./dist/tokens.json",
+    "./brand/*": "./dist/brand/*"
+  },
+  "files": ["src", "dist"],
+  "scripts": {
+    "build": "tsx scripts/build.ts",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "showcase:dev": "pnpm build && astro dev --root showcase --port 4410",
+    "showcase:build": "pnpm build && astro build --root showcase",
+    "showcase:preview": "astro preview --root showcase --port 4410",
+    "check": "pnpm typecheck && pnpm test && pnpm build && pnpm showcase:build"
+  },
+  "devDependencies": {
+    "@fontsource-variable/inter": "^5.2.8",
+    "@fontsource-variable/manrope": "^5.2.8",
+    "@fontsource/noto-sans-sc": "^5.2.8",
+    "@lucide/astro": "^0.577.0",
+    "@types/node": "^22.18.0",
+    "astro": "^5.18.2",
+    "tsx": "^4.20.6",
+    "typescript": "^5.9.3",
+    "vitest": "^3.2.4"
+  },
+  "packageManager": "pnpm@10.23.0"
+}

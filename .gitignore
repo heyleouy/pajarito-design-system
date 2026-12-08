@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.astro/
+showcase/dist/
+.DS_Store
+showcase/dist/
+showcase/.astro/
