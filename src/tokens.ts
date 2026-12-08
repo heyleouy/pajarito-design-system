@@ -47,59 +47,59 @@ export interface ColorRoles {
 export const themes: Record<ThemeName, ColorRoles> = {
   // Dark is the initial visual reference (brief §4).
   dark: {
-    bg: brand.pacificMidnight,
-    surface: '#1B2B39',
-    surfaceRaised: brand.deepOcean,
-    surfaceSunken: '#0C1622',
-    surfaceAccent: '#203C40',
-    border: '#354957',
-    borderStrong: '#5F7988',
+    bg: '#0C131B',
+    surface: '#111D2B',
+    surfaceRaised: '#182630',
+    surfaceSunken: '#080E14',
+    surfaceAccent: '#1B4640',
+    border: '#263B47',
+    borderStrong: '#6E828C',
     text: brand.seaFoam,
     textMuted: '#A6BDC7',
-    textSubtle: '#8FA8B3',
+    textSubtle: '#8BA3AE',
     accent: brand.pacificMint,
     accentHover: '#97D8C6',
-    onAccent: brand.pacificMidnight,
+    onAccent: '#00382E',
     accentText: brand.pacificMint,
     brandMark: brand.pacificMint,
     focus: brand.pacificMint,
-    warning: '#E6BD66',
-    warningSurface: '#3A3326',
-    danger: '#E7A8A8',
-    dangerSurface: '#3B2D32',
+    warning: '#FDBA45',
+    warningSurface: '#3A2D12',
+    danger: '#FFB4AB',
+    dangerSurface: '#3A1E22',
     success: brand.pacificMint,
-    successSurface: '#1E3A3A',
-    info: '#9CC7DE',
-    infoSurface: '#1D3242',
-    overlay: 'rgba(5, 10, 16, 0.72)',
+    successSurface: '#17403A',
+    info: '#84CFFF',
+    infoSurface: '#10303F',
+    overlay: 'rgba(8, 14, 20, 0.64)',
   },
   // Light roles are derived for contrast; the brand palette itself is unchanged.
   light: {
-    bg: '#F4F8F9',
+    bg: '#F5F8F8',
     surface: '#FFFFFF',
-    surfaceRaised: '#FFFFFF',
-    surfaceSunken: brand.seaFoam,
-    surfaceAccent: '#E2F2ED',
-    border: '#CFDDE2',
-    borderStrong: '#728995',
+    surfaceRaised: '#EFF4F5',
+    surfaceSunken: '#EAF1F3',
+    surfaceAccent: '#DDEFEA',
+    border: '#C9D8DC',
+    borderStrong: '#66808C',
     text: brand.pacificMidnight,
     textMuted: '#3E5664',
     textSubtle: '#566E7B',
-    accent: '#1F6B5C',
-    accentHover: '#185649',
+    accent: '#006858',
+    accentHover: '#00574A',
     onAccent: '#FFFFFF',
-    accentText: '#1C6455',
+    accentText: '#006858',
     brandMark: brand.oceanTeal,
-    focus: '#1F6B5C',
-    warning: '#7E5200',
+    focus: '#006858',
+    warning: '#7F5700',
     warningSurface: '#FBF0D9',
-    danger: '#A33A3A',
-    dangerSurface: '#FBEAEA',
-    success: '#1C6455',
-    successSurface: '#E2F2ED',
-    info: '#1F5878',
-    infoSurface: '#E4F0F7',
-    overlay: 'rgba(17, 29, 43, 0.48)',
+    danger: '#BA1A1A',
+    dangerSurface: '#FDECEA',
+    success: '#006858',
+    successSurface: '#E0F2EC',
+    info: '#00658E',
+    infoSurface: '#E1F1F9',
+    overlay: 'rgba(17, 29, 43, 0.44)',
   },
 };
 
@@ -149,36 +149,36 @@ export const space = {
   20: '80px',
 } as const;
 
-export const radius = { sm: '8px', md: '12px', lg: '16px', pill: '999px' } as const;
+export const radius = { sm: '6px', md: '8px', lg: '12px', pill: '999px' } as const;
 
 export const font = {
   brand: "'Manrope Variable', Manrope, 'Inter Variable', Inter, system-ui, sans-serif",
   ui: "'Inter Variable', Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif",
   zh: "'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif",
-  mono: "ui-monospace, 'SF Mono', Menlo, Consolas, monospace",
+  mono: "'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace",
 } as const;
 
 /** Type scale: [font-size, line-height]. Avoid sizes outside this scale. */
 export const text = {
   xs: ['12px', '16px'],
   sm: ['13px', '20px'],
-  base: ['15px', '24px'],
+  base: ['14px', '22px'],
   md: ['16px', '24px'],
   lg: ['18px', '28px'],
   xl: ['20px', '28px'],
-  '2xl': ['24px', '32px'],
-  '3xl': ['30px', '36px'],
-  '4xl': ['38px', '44px'],
+  '2xl': ['22px', '30px'],
+  '3xl': ['28px', '34px'],
+  '4xl': ['36px', '44px'],
   '5xl': ['52px', '56px'],
 } as const;
 
 export const weight = { regular: 400, medium: 500, semibold: 600, bold: 700 } as const;
 
 export const motion = {
-  fast: '120ms',
+  fast: '100ms',
   base: '180ms',
-  slow: '240ms',
-  ease: 'cubic-bezier(0.2, 0, 0, 1)',
+  slow: '180ms',
+  ease: 'cubic-bezier(0.16, 1, 0.3, 1)',
 } as const;
 
 export const breakpoints = {
@@ -193,9 +193,9 @@ export const breakpoints = {
 } as const;
 
 export const layout = {
-  sidebar: '248px',
-  rail: '76px',
-  bottomNav: '64px',
+  sidebar: '224px',
+  rail: '72px',
+  bottomNav: '60px',
   content: '1200px',
   touchTarget: '44px',
 } as const;
