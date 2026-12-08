@@ -47,7 +47,7 @@
 .pj-bottom-nav a[aria-current="page"] { color: var(--pj-accent-text); background: var(--pj-surface-accent); }
 .pj-bottom-nav a .pj-count { position: absolute; top: 6px; left: calc(50% + 6px); min-width: 18px; height: 18px; font-size: 10px; }
 .pj-bottom-nav__publish svg { background: var(--pj-accent); color: var(--pj-on-accent); border-radius: 8px; padding: 3px; width: 26px !important; height: 26px !important; }
-.pj-back { display: none; }
+.pj-icon-btn.pj-back { display: none; }
 
 /* Sticky topbar (60px) + breathing room, so #anchor targets are not hidden under it. */
 html { scroll-padding-top: 84px; }
@@ -78,7 +78,7 @@ html { scroll-padding-top: 84px; }
   .pj-topbar__brand .pj-wordmark { font-size: 23px; }
   .pj-topbar__brand img { width: 30px; }
   .pj-breadcrumbs { display: none; }
-  .pj-back { display: inline-grid; }
+  .pj-icon-btn.pj-back { display: inline-grid; }
   .pj-content { padding: 17px 12px calc(var(--pj-layout-bottom-nav) + var(--pj-space-10) + env(safe-area-inset-bottom)); }
   .pj-page-head { margin-bottom: 14px; }
   .pj-bottom-nav { display: grid; }
