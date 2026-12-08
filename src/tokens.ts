@@ -42,17 +42,22 @@ export interface ColorRoles {
   info: string;
   infoSurface: string;
   overlay: string;
+  /** Translucent fill for floating chrome (masthead, bottom navigation, dialogs). */
+  glass: string;
+  /** Elevation for floating panels. */
+  shadowFloat: string;
 }
 
 export const themes: Record<ThemeName, ColorRoles> = {
   // Dark is the initial visual reference (brief §4).
   dark: {
-    bg: brand.pacificMidnight,
-    surface: '#1B2B39',
-    surfaceRaised: brand.deepOcean,
-    surfaceSunken: '#0C1622',
-    surfaceAccent: '#203C40',
-    border: '#354957',
+    // Fluid Command: a near-black base with floating Pacific Midnight panels.
+    bg: '#0C131B',
+    surface: brand.pacificMidnight,
+    surfaceRaised: '#182630',
+    surfaceSunken: '#182630',
+    surfaceAccent: '#203936',
+    border: '#30424D',
     borderStrong: '#5F7988',
     text: brand.seaFoam,
     textMuted: '#A6BDC7',
@@ -71,26 +76,28 @@ export const themes: Record<ThemeName, ColorRoles> = {
     successSurface: '#1E3A3A',
     info: '#9CC7DE',
     infoSurface: '#1D3242',
-    overlay: 'rgba(5, 10, 16, 0.72)',
+    overlay: 'rgba(9, 15, 23, 0.66)',
+    glass: 'rgba(32, 52, 63, 0.92)',
+    shadowFloat: '0 24px 65px rgba(0, 0, 0, 0.33)',
   },
   // Light roles are derived for contrast; the brand palette itself is unchanged.
   light: {
-    bg: '#F4F8F9',
-    surface: '#FFFFFF',
+    bg: brand.seaFoam,
+    surface: '#F5F8F8',
     surfaceRaised: '#FFFFFF',
-    surfaceSunken: brand.seaFoam,
-    surfaceAccent: '#E2F2ED',
-    border: '#CFDDE2',
+    surfaceSunken: '#FFFFFF',
+    surfaceAccent: '#E2F1EC',
+    border: '#CDDCDF',
     borderStrong: '#728995',
     text: brand.pacificMidnight,
-    textMuted: '#3E5664',
+    textMuted: '#465E68',
     textSubtle: '#566E7B',
-    accent: '#1F6B5C',
-    accentHover: '#185649',
+    accent: '#226656',
+    accentHover: '#1A5547',
     onAccent: '#FFFFFF',
     accentText: '#1C6455',
     brandMark: brand.oceanTeal,
-    focus: '#1F6B5C',
+    focus: '#226656',
     warning: '#7E5200',
     warningSurface: '#FBF0D9',
     danger: '#A33A3A',
@@ -99,7 +106,9 @@ export const themes: Record<ThemeName, ColorRoles> = {
     successSurface: '#E2F2ED',
     info: '#1F5878',
     infoSurface: '#E4F0F7',
-    overlay: 'rgba(17, 29, 43, 0.48)',
+    overlay: 'rgba(9, 15, 23, 0.44)',
+    glass: 'rgba(245, 248, 248, 0.94)',
+    shadowFloat: '0 24px 65px rgba(32, 52, 63, 0.16)',
   },
 };
 
@@ -162,7 +171,7 @@ export const font = {
 export const text = {
   xs: ['12px', '16px'],
   sm: ['13px', '20px'],
-  base: ['15px', '24px'],
+  base: ['14px', '22px'],
   md: ['16px', '24px'],
   lg: ['18px', '28px'],
   xl: ['20px', '28px'],
@@ -194,6 +203,7 @@ export const breakpoints = {
 
 export const layout = {
   sidebar: '248px',
+  mast: '58px',
   rail: '76px',
   bottomNav: '64px',
   content: '1200px',
