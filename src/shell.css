@@ -64,14 +64,8 @@ a.pj-menu__item { text-decoration: none; }
 
 html { scroll-padding-top: 84px; }
 
-/* Filters + results. Details open in a drawer (.pj-drawer) instead of a third column. */
-.pj-with-filters { display: grid; grid-template-columns: 248px minmax(0, 1fr); gap: var(--pj-space-6); align-items: start; }
-.pj-filters-pane { position: sticky; top: 84px; }
-
 @media (max-width: 1023px) {
   .pj-content { padding: var(--pj-space-6) var(--pj-space-6) var(--pj-space-12); }
-  .pj-with-filters { grid-template-columns: 1fr; }
-  .pj-filters-pane { display: none; }
   .pj-publish .pj-kbd { display: none; }
 }
 @media (max-width: 767px) {
@@ -88,3 +82,7 @@ html { scroll-padding-top: 84px; }
 @media (min-width: 1024px) { .pj-only-mobile-tablet { display: none !important; } }
 @media (min-width: 768px) { .pj-only-mobile { display: none !important; } }
 @media (max-width: 767px) { .pj-hide-mobile { display: none !important; } }
+
+/* List screens: the window is the page. The screen brings its own toolbar and edge-to-edge rows. */
+.pj-content--flush { max-width: none; padding: 0; display: flex; flex-direction: column; }
+@media (max-width: 767px) { .pj-content--flush { padding: 0 0 calc(92px + env(safe-area-inset-bottom)); } }
