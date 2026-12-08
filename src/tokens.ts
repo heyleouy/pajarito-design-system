@@ -22,6 +22,7 @@ export interface ColorRoles {
   surfaceRaised: string;
   surfaceSunken: string;
   surfaceAccent: string;
+  surfaceSelected: string;
   border: string;
   borderStrong: string;
   text: string;
@@ -47,58 +48,60 @@ export interface ColorRoles {
 export const themes: Record<ThemeName, ColorRoles> = {
   // Dark is the initial visual reference (brief §4).
   dark: {
-    bg: brand.pacificMidnight,
-    surface: '#1B2B39',
-    surfaceRaised: brand.deepOcean,
-    surfaceSunken: '#0C1622',
-    surfaceAccent: '#203C40',
-    border: '#354957',
-    borderStrong: '#5F7988',
+    bg: '#0C131B',
+    surface: '#111D2B',
+    surfaceRaised: '#182630',
+    surfaceSunken: '#080E14',
+    surfaceAccent: '#1B4640',
+    surfaceSelected: '#20343F',
+    border: '#263B47',
+    borderStrong: '#5C7380',
     text: brand.seaFoam,
     textMuted: '#A6BDC7',
     textSubtle: '#8FA8B3',
     accent: brand.pacificMint,
     accentHover: '#97D8C6',
-    onAccent: brand.pacificMidnight,
+    onAccent: '#00382E',
     accentText: brand.pacificMint,
     brandMark: brand.pacificMint,
     focus: brand.pacificMint,
-    warning: '#E6BD66',
-    warningSurface: '#3A3326',
-    danger: '#E7A8A8',
-    dangerSurface: '#3B2D32',
+    warning: '#FDBA45',
+    warningSurface: '#33270F',
+    danger: '#FFB4AB',
+    dangerSurface: '#3F2024',
     success: brand.pacificMint,
-    successSurface: '#1E3A3A',
-    info: '#9CC7DE',
-    infoSurface: '#1D3242',
-    overlay: 'rgba(5, 10, 16, 0.72)',
+    successSurface: '#16403A',
+    info: '#84CFFF',
+    infoSurface: '#12354A',
+    overlay: 'rgba(8, 14, 20, 0.66)',
   },
   // Light roles are derived for contrast; the brand palette itself is unchanged.
   light: {
-    bg: '#F4F8F9',
+    bg: '#F5F8F8',
     surface: '#FFFFFF',
-    surfaceRaised: '#FFFFFF',
+    surfaceRaised: '#EFF4F5',
     surfaceSunken: brand.seaFoam,
-    surfaceAccent: '#E2F2ED',
-    border: '#CFDDE2',
-    borderStrong: '#728995',
+    surfaceAccent: '#DDEEE9',
+    surfaceSelected: '#FFFFFF',
+    border: '#C2D2D6',
+    borderStrong: '#6E7A75',
     text: brand.pacificMidnight,
-    textMuted: '#3E5664',
+    textMuted: '#3E4946',
     textSubtle: '#566E7B',
-    accent: '#1F6B5C',
-    accentHover: '#185649',
+    accent: '#006858',
+    accentHover: '#00544A',
     onAccent: '#FFFFFF',
-    accentText: '#1C6455',
+    accentText: '#006858',
     brandMark: brand.oceanTeal,
-    focus: '#1F6B5C',
-    warning: '#7E5200',
-    warningSurface: '#FBF0D9',
-    danger: '#A33A3A',
-    dangerSurface: '#FBEAEA',
-    success: '#1C6455',
-    successSurface: '#E2F2ED',
-    info: '#1F5878',
-    infoSurface: '#E4F0F7',
+    focus: '#006858',
+    warning: '#7F5700',
+    warningSurface: '#FFF0D2',
+    danger: '#BA1A1A',
+    dangerSurface: '#FFEAE6',
+    success: '#006858',
+    successSurface: '#DDEEE9',
+    info: '#00658E',
+    infoSurface: '#E3F2FB',
     overlay: 'rgba(17, 29, 43, 0.48)',
   },
 };
@@ -110,6 +113,7 @@ export const contrastPairs: Array<[keyof ColorRoles, keyof ColorRoles, number]> 
   ['text', 'surfaceRaised', 4.5],
   ['text', 'surfaceSunken', 4.5],
   ['text', 'surfaceAccent', 4.5],
+  ['text', 'surfaceSelected', 4.5],
   ['textMuted', 'bg', 4.5],
   ['textMuted', 'surface', 4.5],
   ['textMuted', 'surfaceRaised', 4.5],
@@ -149,20 +153,20 @@ export const space = {
   20: '80px',
 } as const;
 
-export const radius = { sm: '8px', md: '12px', lg: '16px', pill: '999px' } as const;
+export const radius = { xs: '4px', sm: '8px', md: '12px', lg: '16px', pill: '999px' } as const;
 
 export const font = {
   brand: "'Manrope Variable', Manrope, 'Inter Variable', Inter, system-ui, sans-serif",
   ui: "'Inter Variable', Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif",
   zh: "'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif",
-  mono: "ui-monospace, 'SF Mono', Menlo, Consolas, monospace",
+  mono: "ui-monospace, 'SF Mono', 'JetBrains Mono', Menlo, Consolas, monospace",
 } as const;
 
 /** Type scale: [font-size, line-height]. Avoid sizes outside this scale. */
 export const text = {
   xs: ['12px', '16px'],
   sm: ['13px', '20px'],
-  base: ['15px', '24px'],
+  base: ['14px', '22px'],
   md: ['16px', '24px'],
   lg: ['18px', '28px'],
   xl: ['20px', '28px'],
@@ -195,7 +199,8 @@ export const breakpoints = {
 export const layout = {
   sidebar: '248px',
   rail: '76px',
+  header: '60px',
   bottomNav: '64px',
-  content: '1200px',
+  content: '1400px',
   touchTarget: '44px',
 } as const;
