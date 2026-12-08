@@ -42,24 +42,27 @@ export interface ColorRoles {
   info: string;
   infoSurface: string;
   overlay: string;
+  /** Floating liquid layer (sidebar, tab bar, sheets): translucent fill and bright rim. */
+  glass: string;
+  glassEdge: string;
 }
 
 export const themes: Record<ThemeName, ColorRoles> = {
   // Dark is the initial visual reference (brief §4).
   dark: {
-    bg: brand.pacificMidnight,
-    surface: '#1B2B39',
+    bg: '#0C131B',
+    surface: '#142130',
     surfaceRaised: brand.deepOcean,
-    surfaceSunken: '#0C1622',
-    surfaceAccent: '#203C40',
-    border: '#354957',
+    surfaceSunken: '#0F1A26',
+    surfaceAccent: '#1D3A3C',
+    border: '#243342',
     borderStrong: '#5F7988',
     text: brand.seaFoam,
     textMuted: '#A6BDC7',
     textSubtle: '#8FA8B3',
     accent: brand.pacificMint,
     accentHover: '#97D8C6',
-    onAccent: brand.pacificMidnight,
+    onAccent: '#0C131B',
     accentText: brand.pacificMint,
     brandMark: brand.pacificMint,
     focus: brand.pacificMint,
@@ -71,26 +74,28 @@ export const themes: Record<ThemeName, ColorRoles> = {
     successSurface: '#1E3A3A',
     info: '#9CC7DE',
     infoSurface: '#1D3242',
-    overlay: 'rgba(5, 10, 16, 0.72)',
+    overlay: 'rgba(6, 10, 14, 0.62)',
+    glass: 'rgba(32, 52, 63, 0.58)',
+    glassEdge: 'rgba(233, 242, 244, 0.09)',
   },
   // Light roles are derived for contrast; the brand palette itself is unchanged.
   light: {
-    bg: '#F4F8F9',
+    bg: brand.seaFoam,
     surface: '#FFFFFF',
-    surfaceRaised: '#FFFFFF',
-    surfaceSunken: brand.seaFoam,
-    surfaceAccent: '#E2F2ED',
-    border: '#CFDDE2',
+    surfaceRaised: '#F5F8F8',
+    surfaceSunken: '#F3F7F8',
+    surfaceAccent: '#E3F1EE',
+    border: '#DDE7EA',
     borderStrong: '#728995',
     text: brand.pacificMidnight,
     textMuted: '#3E5664',
     textSubtle: '#566E7B',
-    accent: '#1F6B5C',
-    accentHover: '#185649',
+    accent: brand.deepOcean,
+    accentHover: brand.pacificMidnight,
     onAccent: '#FFFFFF',
-    accentText: '#1C6455',
+    accentText: '#23705F',
     brandMark: brand.oceanTeal,
-    focus: '#1F6B5C',
+    focus: '#23705F',
     warning: '#7E5200',
     warningSurface: '#FBF0D9',
     danger: '#A33A3A',
@@ -99,7 +104,9 @@ export const themes: Record<ThemeName, ColorRoles> = {
     successSurface: '#E2F2ED',
     info: '#1F5878',
     infoSurface: '#E4F0F7',
-    overlay: 'rgba(17, 29, 43, 0.48)',
+    overlay: 'rgba(17, 29, 43, 0.32)',
+    glass: 'rgba(255, 255, 255, 0.62)',
+    glassEdge: 'rgba(255, 255, 255, 0.9)',
   },
 };
 
@@ -149,7 +156,7 @@ export const space = {
   20: '80px',
 } as const;
 
-export const radius = { sm: '8px', md: '12px', lg: '16px', pill: '999px' } as const;
+export const radius = { sm: '12px', md: '16px', lg: '22px', pill: '999px' } as const;
 
 export const font = {
   brand: "'Manrope Variable', Manrope, 'Inter Variable', Inter, system-ui, sans-serif",
@@ -193,9 +200,9 @@ export const breakpoints = {
 } as const;
 
 export const layout = {
-  sidebar: '248px',
-  rail: '76px',
-  bottomNav: '64px',
+  sidebar: '232px',
+  rail: '68px',
+  bottomNav: '62px',
   content: '1200px',
   touchTarget: '44px',
 } as const;
