@@ -42,24 +42,26 @@ export interface ColorRoles {
   info: string;
   infoSurface: string;
   overlay: string;
+  glass: string;
+  shadowFloat: string;
 }
 
 export const themes: Record<ThemeName, ColorRoles> = {
   // Dark is the initial visual reference (brief §4).
   dark: {
-    bg: brand.pacificMidnight,
-    surface: '#1B2B39',
+    bg: '#0C131B',
+    surface: '#182630',
     surfaceRaised: brand.deepOcean,
-    surfaceSunken: '#0C1622',
-    surfaceAccent: '#203C40',
-    border: '#354957',
+    surfaceSunken: brand.pacificMidnight,
+    surfaceAccent: '#203936',
+    border: '#30424D',
     borderStrong: '#5F7988',
     text: brand.seaFoam,
     textMuted: '#A6BDC7',
     textSubtle: '#8FA8B3',
     accent: brand.pacificMint,
     accentHover: '#97D8C6',
-    onAccent: brand.pacificMidnight,
+    onAccent: '#112B27',
     accentText: brand.pacificMint,
     brandMark: brand.pacificMint,
     focus: brand.pacificMint,
@@ -71,26 +73,28 @@ export const themes: Record<ThemeName, ColorRoles> = {
     successSurface: '#1E3A3A',
     info: '#9CC7DE',
     infoSurface: '#1D3242',
-    overlay: 'rgba(5, 10, 16, 0.72)',
+    overlay: 'rgba(9, 15, 23, 0.66)',
+    glass: 'rgba(32, 52, 63, 0.92)',
+    shadowFloat: '0 24px 65px rgba(0, 0, 0, 0.33)',
   },
   // Light roles are derived for contrast; the brand palette itself is unchanged.
   light: {
-    bg: '#F4F8F9',
+    bg: brand.seaFoam,
     surface: '#FFFFFF',
-    surfaceRaised: '#FFFFFF',
-    surfaceSunken: brand.seaFoam,
-    surfaceAccent: '#E2F2ED',
-    border: '#CFDDE2',
+    surfaceRaised: '#F1F6F7',
+    surfaceSunken: '#F5F8F8',
+    surfaceAccent: '#E2F1EC',
+    border: '#CDDCDF',
     borderStrong: '#728995',
     text: brand.pacificMidnight,
     textMuted: '#3E5664',
     textSubtle: '#566E7B',
-    accent: '#1F6B5C',
-    accentHover: '#185649',
+    accent: '#226656',
+    accentHover: '#1A5446',
     onAccent: '#FFFFFF',
-    accentText: '#1C6455',
+    accentText: '#226656',
     brandMark: brand.oceanTeal,
-    focus: '#1F6B5C',
+    focus: '#226656',
     warning: '#7E5200',
     warningSurface: '#FBF0D9',
     danger: '#A33A3A',
@@ -100,6 +104,8 @@ export const themes: Record<ThemeName, ColorRoles> = {
     info: '#1F5878',
     infoSurface: '#E4F0F7',
     overlay: 'rgba(17, 29, 43, 0.48)',
+    glass: 'rgba(245, 248, 248, 0.94)',
+    shadowFloat: '0 24px 65px rgba(32, 52, 63, 0.16)',
   },
 };
 
@@ -149,7 +155,7 @@ export const space = {
   20: '80px',
 } as const;
 
-export const radius = { sm: '8px', md: '12px', lg: '16px', pill: '999px' } as const;
+export const radius = { sm: '8px', md: '14px', lg: '18px', pill: '999px' } as const;
 
 export const font = {
   brand: "'Manrope Variable', Manrope, 'Inter Variable', Inter, system-ui, sans-serif",
@@ -196,6 +202,7 @@ export const layout = {
   sidebar: '248px',
   rail: '76px',
   bottomNav: '64px',
-  content: '1200px',
+  content: '1180px',
+  masthead: '68px',
   touchTarget: '44px',
 } as const;
