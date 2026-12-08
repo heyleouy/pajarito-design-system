@@ -53,7 +53,7 @@
 .pj-bottom-nav a[aria-current="page"] { color: var(--pj-accent-text); background: var(--pj-surface-accent); }
 .pj-bottom-nav a .pj-count { position: absolute; top: 6px; left: calc(50% + 6px); min-width: 18px; height: 18px; font-size: 10px; }
 .pj-bottom-nav__publish svg { background: var(--pj-accent); color: var(--pj-on-accent); border-radius: 9px; padding: 4px; width: 28px !important; height: 28px !important; }
-.pj-back { display: none; }
+.pj-icon-btn.pj-back { display: none; }
 
 /* Floating masthead (58px) + inset, so #anchor targets are not hidden under it. */
 html { scroll-padding-top: 88px; }
@@ -74,7 +74,7 @@ html { scroll-padding-top: 88px; }
   .pj-topbar { position: sticky; top: 0; height: 59px; margin: 0; padding: 0 var(--pj-space-3); padding-top: env(safe-area-inset-top); border-width: 0 0 1px; border-radius: 0; box-shadow: none; gap: var(--pj-space-2); }
   .pj-topbar__lead { gap: var(--pj-space-1); }
   .pj-topbar__brand .pj-wordmark { font-size: 23px; }
-  .pj-back { display: inline-grid; }
+  .pj-icon-btn.pj-back { display: inline-grid; }
   .pj-command-trigger { width: 44px; min-height: 44px; }
   .pj-content { padding: var(--pj-space-5) var(--pj-space-3) calc(var(--pj-space-16) + var(--pj-space-8) + env(safe-area-inset-bottom)); }
   .pj-page-head { margin-bottom: var(--pj-space-4); }
