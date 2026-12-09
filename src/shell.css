@@ -20,8 +20,13 @@
 .pj-nav__link[aria-current="page"] svg { color: var(--pj-accent-text); }
 .pj-nav__link .pj-count { margin-left: auto; }
 .pj-nav__label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.pj-sidebar__foot { margin-top: auto; display: grid; gap: var(--pj-space-2); }
+.pj-sidebar__foot { margin-top: auto; display: grid; gap: var(--pj-space-3); }
+.pj-nav--secondary { padding-top: var(--pj-space-3); border-top: 1px solid var(--pj-border); }
+.pj-sidebar__signout { margin-left: auto; display: flex; }
+.pj-sidebar__signout .pj-icon-btn { color: var(--pj-text-subtle); }
+.pj-sidebar__signout .pj-icon-btn:hover { color: var(--pj-text); }
 .pj-sidebar__user { display: flex; align-items: center; gap: var(--pj-space-3); padding: var(--pj-space-3) var(--pj-space-2) 0; border-top: 1px solid var(--pj-border); min-width: 0; }
+.pj-sidebar__user > div { flex: 1; }
 .pj-sidebar__user > div { min-width: 0; }
 .pj-sidebar__user b, .pj-sidebar__user small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .pj-sidebar__user small { color: var(--pj-text-subtle); font-size: var(--pj-text-xs); }
@@ -37,6 +42,10 @@
 .pj-breadcrumbs a { color: var(--pj-text-muted); text-decoration: none; }
 .pj-breadcrumbs a:hover { color: var(--pj-text); }
 .pj-breadcrumbs [aria-current] { color: var(--pj-text); overflow: hidden; text-overflow: ellipsis; }
+.pj-topbar__search { display: inline-flex; align-items: center; gap: var(--pj-space-2); min-height: 40px; width: 232px; padding: 0 var(--pj-space-3); border-radius: var(--pj-radius-pill); color: var(--pj-text-muted); font-size: var(--pj-text-sm); text-decoration: none; }
+.pj-topbar__search:hover { background: color-mix(in srgb, var(--pj-text) 7%, transparent); color: var(--pj-text); text-decoration: none; }
+.pj-topbar__search span { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pj-topbar__search kbd { padding: 0 6px; border: 1px solid var(--pj-border); border-radius: 6px; font: 11px/18px var(--pj-font-mono, ui-monospace, Menlo, monospace); color: var(--pj-text-subtle); }
 .pj-topbar__actions { display: flex; align-items: center; gap: var(--pj-space-1); padding: 2px; border-radius: var(--pj-radius-pill); margin-left: auto; }
 .pj-content { width: 100%; max-width: var(--pj-layout-content); margin: 0 auto; padding: var(--pj-space-6) var(--pj-space-8) var(--pj-space-16); }
 .pj-content--wide { max-width: 1440px; }
@@ -59,9 +68,6 @@
 /* Sticky topbar (64px) + breathing room, so #anchor targets are not hidden under it. */
 html { scroll-padding-top: 88px; }
 
-/* Filters + results. Details open in a drawer (.pj-drawer) instead of a third column. */
-.pj-with-filters { display: grid; grid-template-columns: 248px minmax(0, 1fr); gap: var(--pj-space-6); align-items: start; }
-.pj-filters-pane { position: sticky; top: 88px; }
 
 @media (max-width: 1279px) {
   .pj-shell { grid-template-columns: calc(216px + var(--_gap)) minmax(0, 1fr); }
@@ -74,11 +80,12 @@ html { scroll-padding-top: 88px; }
   .pj-sidebar__brand { padding: 0; justify-content: center; }
   .pj-nav__link { flex-direction: column; justify-content: center; width: 56px; min-height: 52px; padding: 0; gap: 0; }
   .pj-nav__link .pj-count { position: absolute; top: 4px; right: 4px; margin: 0; min-width: 18px; height: 18px; font-size: 10px; }
-  .pj-sidebar__user { padding: var(--pj-space-2) 0 0; justify-content: center; }
+  .pj-sidebar__user { padding: var(--pj-space-2) 0 0; justify-content: center; flex-direction: column; }
+  .pj-sidebar__signout { margin-left: 0; }
+  .pj-topbar__search { width: 40px; padding: 0; justify-content: center; }
+  .pj-topbar__search span, .pj-topbar__search kbd { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .pj-content { padding: var(--pj-space-6) var(--pj-space-6) var(--pj-space-16); }
   .pj-topbar { padding: var(--pj-space-3) var(--pj-space-6) 0; }
-  .pj-with-filters { grid-template-columns: 1fr; }
-  .pj-filters-pane { display: none; }
 }
 @media (max-width: 767px) {
   .pj-shell { display: block; }
