@@ -17,10 +17,12 @@ mkdirSync(join(dist, 'brand'), { recursive: true });
 const tokensCss = renderTokensCss();
 const components = readFileSync(join(root, 'src/components.css'), 'utf8');
 const shell = readFileSync(join(root, 'src/shell.css'), 'utf8');
+const glass = readFileSync(join(root, 'src/glass.css'), 'utf8');
 writeFileSync(join(dist, 'tokens.css'), tokensCss);
 writeFileSync(join(dist, 'components.css'), components);
 writeFileSync(join(dist, 'shell.css'), shell);
-writeFileSync(join(dist, 'pajarito.css'), `${tokensCss}\n${components}\n${shell}`);
+writeFileSync(join(dist, 'glass.css'), glass);
+writeFileSync(join(dist, 'pajarito.css'), `${tokensCss}\n${components}\n${shell}\n${glass}`);
 writeFileSync(
   join(dist, 'tokens.json'),
   JSON.stringify({ brand: tokens.brand, themes: tokens.themes, space: tokens.space, radius: tokens.radius, font: tokens.font, text: tokens.text, motion: tokens.motion, breakpoints: tokens.breakpoints }, null, 2),

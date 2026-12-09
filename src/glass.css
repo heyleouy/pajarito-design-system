@@ -1,0 +1,94 @@
+/* Liquid Glass layer (Azul). Loaded after components.css and shell.css.
+   Rules:
+   - Glass (translucent fill + backdrop blur + top-edge highlight + hairline) is for chrome only:
+     sidebar/rail, top bar, tab bar, drawer, sheet, dialog, menus, toasts.
+   - Content cards use --pj-card (nearly opaque).
+   - Reduced transparency / no backdrop-filter support => solid surfaces (see the end of this file). */
+
+:root {
+  --pj-g-fill: var(--pj-glass);
+  --pj-g-fill-strong: var(--pj-glass-strong);
+  --pj-g-blur: blur(28px) saturate(170%);
+  --pj-g-blur-strong: blur(40px) saturate(180%);
+  --pj-g-edge: var(--pj-glass-edge);
+  --pj-g-shadow: inset 0 1px 0 var(--pj-glass-hi), inset 0 -1px 0 rgba(255, 255, 255, 0.03), 0 20px 50px -30px rgba(0, 0, 0, 0.55);
+}
+
+/* ---------- Ambient background (CSS only, fixed behind the app) ---------- */
+body.pj-body::before, body.pj-body::after { content: ''; position: fixed; z-index: -1; pointer-events: none; }
+body.pj-body::before {
+  inset: -20%;
+  background:
+    radial-gradient(40% 35% at 18% 22%, var(--pj-mesh-a), transparent 70%),
+    radial-gradient(45% 40% at 82% 18%, var(--pj-mesh-b), transparent 70%),
+    radial-gradient(50% 45% at 60% 88%, var(--pj-mesh-c), transparent 70%);
+  animation: pj-drift 38s ease-in-out infinite alternate;
+}
+body.pj-body::after {
+  inset: 0;
+  opacity: 0.7;
+  background:
+    radial-gradient(35% 30% at 75% 65%, var(--pj-mesh-a), transparent 70%),
+    radial-gradient(30% 30% at 10% 80%, var(--pj-mesh-b), transparent 70%);
+}
+@keyframes pj-drift { from { transform: translate3d(-3%, -2%, 0) scale(1); } to { transform: translate3d(3%, 2%, 0) scale(1.06); } }
+
+/* ---------- Glass chrome ---------- */
+.pj-sidebar, .pj-topbar__actions, .pj-bottom-nav, .pj-sticky-actions, .pj-menu__panel, .pj-toast, .pj-public__top-glass {
+  background: var(--pj-g-fill);
+  -webkit-backdrop-filter: var(--pj-g-blur);
+  backdrop-filter: var(--pj-g-blur);
+  border: 1px solid var(--pj-g-edge);
+  box-shadow: var(--pj-g-shadow);
+}
+.pj-bottom-nav, .pj-dialog, .pj-sticky-actions {
+  background: var(--pj-g-fill-strong);
+  -webkit-backdrop-filter: var(--pj-g-blur-strong);
+  backdrop-filter: var(--pj-g-blur-strong);
+}
+.pj-dialog { border: 1px solid var(--pj-g-edge); box-shadow: var(--pj-g-shadow), 0 30px 80px -30px rgba(0, 0, 0, 0.7); border-radius: var(--pj-radius-lg); }
+.pj-dialog::backdrop { background: var(--pj-overlay); }
+.pj-drawer { border-radius: var(--pj-radius-lg); margin: 12px 12px 12px auto; height: calc(100dvh - 24px); max-height: calc(100dvh - 24px); border-width: 1px; }
+@media (max-width: 767px) { .pj-drawer { margin: auto 0 0; height: auto; } .pj-drawer, .pj-sheet { border-radius: 30px 30px 0 0; border-width: 1px 0 0; } }
+.pj-dialog__head, .pj-dialog__foot { border-color: var(--pj-border); }
+.pj-menu__panel { border-radius: var(--pj-radius-md); }
+.pj-menu__item { border-radius: 12px; }
+.pj-menu__item:hover { background: color-mix(in srgb, var(--pj-text) 8%, transparent); }
+.pj-toast { border-radius: 18px; }
+.pj-topbar__actions { padding: 2px; }
+@media (min-width: 768px) {
+  /* Desktop/tablet: the top bar itself is transparent; only the action cluster floats as glass. */
+  .pj-topbar { background: none; border: 0; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; pointer-events: none; }
+  .pj-topbar > *, .pj-topbar__actions { pointer-events: auto; }
+}
+@media (max-width: 767px) {
+  .pj-topbar { background: var(--pj-g-fill-strong); -webkit-backdrop-filter: var(--pj-g-blur); backdrop-filter: var(--pj-g-blur); border: 1px solid var(--pj-g-edge); box-shadow: var(--pj-g-shadow); }
+  .pj-topbar__actions { background: none; border: 0; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .pj-tabs { flex-wrap: wrap; border-radius: 24px; }
+}
+
+/* Public header floats too. */
+.pj-public__top { position: sticky; top: 0; z-index: 20; }
+
+/* Nav indicator for the publish CTA in the sidebar. */
+.pj-sidebar__cta { border-radius: var(--pj-radius-pill); }
+
+/* ---------- Select: chevron follows the theme (never a hard-coded color) ---------- */
+.pj-select { background-color: var(--pj-surface-sunken); }
+
+/* ---------- Motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  body.pj-body::before { animation: none; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+  .pj-demand:hover, .pj-card--interactive:hover { transform: none; }
+}
+
+/* ---------- Solid fallback: reduced transparency or no backdrop-filter ---------- */
+@media (prefers-reduced-transparency: reduce) {
+  :root { --pj-g-fill: var(--pj-glass-solid); --pj-g-fill-strong: var(--pj-glass-solid); --pj-g-blur: none; --pj-g-blur-strong: none; --pj-g-edge: var(--pj-border-strong); }
+  body.pj-body::before, body.pj-body::after { opacity: 0.25; }
+  .pj-card, .pj-demand, .pj-tabs, .pj-chip { background: var(--pj-surface); }
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :root { --pj-g-fill: var(--pj-glass-solid); --pj-g-fill-strong: var(--pj-glass-solid); --pj-g-edge: var(--pj-border-strong); }
+}

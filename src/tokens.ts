@@ -42,64 +42,115 @@ export interface ColorRoles {
   info: string;
   infoSurface: string;
   overlay: string;
+  /** Liquid Glass chrome: translucent fills (chrome only), solid fallback and edges. */
+  glass: string;
+  glassStrong: string;
+  glassSolid: string;
+  glassEdge: string;
+  glassHi: string;
+  /** Near-opaque content card fill. */
+  card: string;
+  shadow: string;
+  /** Ambient background mesh colors. */
+  meshA: string;
+  meshB: string;
+  meshC: string;
+  /** Property-type hues (text and icon on surfaces). */
+  tApartment: string;
+  tHouse: string;
+  tLand: string;
+  tOffice: string;
+  tCommercial: string;
+  tBuilding: string;
 }
 
 export const themes: Record<ThemeName, ColorRoles> = {
-  // Dark is the initial visual reference (brief §4).
+  // Azul (Liquid Glass). Dark is the default theme.
   dark: {
-    bg: brand.pacificMidnight,
-    surface: '#1B2B39',
-    surfaceRaised: brand.deepOcean,
-    surfaceSunken: '#0C1622',
-    surfaceAccent: '#203C40',
-    border: '#354957',
-    borderStrong: '#5F7988',
-    text: brand.seaFoam,
-    textMuted: '#A6BDC7',
-    textSubtle: '#8FA8B3',
-    accent: brand.pacificMint,
-    accentHover: '#97D8C6',
-    onAccent: brand.pacificMidnight,
-    accentText: brand.pacificMint,
-    brandMark: brand.pacificMint,
-    focus: brand.pacificMint,
-    warning: '#E6BD66',
-    warningSurface: '#3A3326',
-    danger: '#E7A8A8',
-    dangerSurface: '#3B2D32',
-    success: brand.pacificMint,
-    successSurface: '#1E3A3A',
-    info: '#9CC7DE',
-    infoSurface: '#1D3242',
-    overlay: 'rgba(5, 10, 16, 0.72)',
+    bg: '#060D1A',
+    surface: '#0D1729',
+    surfaceRaised: '#1A2A48',
+    surfaceSunken: '#0A1322',
+    surfaceAccent: '#17294A',
+    border: 'rgba(234, 240, 250, 0.10)',
+    borderStrong: '#5C7196',
+    text: '#EAF0FA',
+    textMuted: '#AAB9D1',
+    textSubtle: '#8696B2',
+    accent: '#82B4FF',
+    accentHover: '#A3C8FF',
+    onAccent: '#06142B',
+    accentText: '#82B4FF',
+    brandMark: '#82B4FF',
+    focus: '#82B4FF',
+    warning: '#F4C46B',
+    warningSurface: '#33291A',
+    danger: '#FF9A8A',
+    dangerSurface: '#3A1F27',
+    success: '#62D9A2',
+    successSurface: '#123A33',
+    info: '#6FD6E8',
+    infoSurface: '#0F3140',
+    overlay: 'rgba(0, 0, 0, 0.5)',
+    glass: 'rgba(14, 26, 48, 0.55)',
+    glassStrong: 'rgba(9, 18, 36, 0.74)',
+    glassSolid: '#101C33',
+    glassEdge: 'rgba(255, 255, 255, 0.14)',
+    glassHi: 'rgba(255, 255, 255, 0.12)',
+    card: 'rgba(13, 23, 41, 0.86)',
+    shadow: '0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 18px 40px -24px rgba(0, 0, 0, 0.7)',
+    meshA: 'rgba(70, 130, 255, 0.26)',
+    meshB: 'rgba(20, 52, 125, 0.55)',
+    meshC: 'rgba(130, 180, 255, 0.10)',
+    tApartment: '#82B4FF',
+    tHouse: '#F2B56B',
+    tLand: '#B4DC78',
+    tOffice: '#6FD6E8',
+    tCommercial: '#FF9A8A',
+    tBuilding: '#C4B0FF',
   },
-  // Light roles are derived for contrast; the brand palette itself is unchanged.
   light: {
-    bg: '#F4F8F9',
+    bg: '#EDF2F9',
     surface: '#FFFFFF',
-    surfaceRaised: '#FFFFFF',
-    surfaceSunken: brand.seaFoam,
-    surfaceAccent: '#E2F2ED',
-    border: '#CFDDE2',
-    borderStrong: '#728995',
-    text: brand.pacificMidnight,
-    textMuted: '#3E5664',
-    textSubtle: '#566E7B',
-    accent: '#1F6B5C',
-    accentHover: '#185649',
+    surfaceRaised: '#F4F7FC',
+    surfaceSunken: '#F4F7FC',
+    surfaceAccent: '#DFE9F9',
+    border: 'rgba(11, 22, 40, 0.10)',
+    borderStrong: '#74869F',
+    text: '#0B1628',
+    textMuted: '#3A4A63',
+    textSubtle: '#56657D',
+    accent: '#184EA6',
+    accentHover: '#123F8A',
     onAccent: '#FFFFFF',
-    accentText: '#1C6455',
-    brandMark: brand.oceanTeal,
-    focus: '#1F6B5C',
-    warning: '#7E5200',
+    accentText: '#1D5BC0',
+    brandMark: '#1D5BC0',
+    focus: '#1D5BC0',
+    warning: '#8A5A00',
     warningSurface: '#FBF0D9',
-    danger: '#A33A3A',
-    dangerSurface: '#FBEAEA',
-    success: '#1C6455',
-    successSurface: '#E2F2ED',
-    info: '#1F5878',
-    infoSurface: '#E4F0F7',
-    overlay: 'rgba(17, 29, 43, 0.48)',
+    danger: '#B3261E',
+    dangerSurface: '#FBEAE8',
+    success: '#0A7356',
+    successSurface: '#DFF3EC',
+    info: '#0B6A80',
+    infoSurface: '#DFF1F6',
+    overlay: 'rgba(11, 22, 40, 0.42)',
+    glass: 'rgba(255, 255, 255, 0.52)',
+    glassStrong: 'rgba(255, 255, 255, 0.74)',
+    glassSolid: '#FFFFFF',
+    glassEdge: 'rgba(255, 255, 255, 0.75)',
+    glassHi: 'rgba(255, 255, 255, 0.90)',
+    card: 'rgba(255, 255, 255, 0.88)',
+    shadow: '0 1px 0 rgba(255, 255, 255, 0.8) inset, 0 18px 40px -26px rgba(15, 40, 90, 0.35)',
+    meshA: 'rgba(110, 165, 255, 0.40)',
+    meshB: 'rgba(150, 200, 245, 0.36)',
+    meshC: 'rgba(24, 78, 166, 0.12)',
+    tApartment: '#1D5BC0',
+    tHouse: '#94560A',
+    tLand: '#4C6B12',
+    tOffice: '#0B6A80',
+    tCommercial: '#B0381F',
+    tBuilding: '#5A3FB8',
   },
 };
 
@@ -131,6 +182,19 @@ export const contrastPairs: Array<[keyof ColorRoles, keyof ColorRoles, number]> 
   ['focus', 'surface', 3],
   ['borderStrong', 'surface', 3],
   ['accent', 'surface', 3],
+  // Glass chrome falls back to glassSolid; text must hold on it in both themes.
+  ['text', 'glassSolid', 4.5],
+  ['textMuted', 'glassSolid', 4.5],
+  ['textSubtle', 'glassSolid', 4.5],
+  ['accentText', 'glassSolid', 4.5],
+  ['accentText', 'surfaceRaised', 4.5],
+  ['textMuted', 'surfaceAccent', 4.5],
+  ['tApartment', 'surface', 4.5],
+  ['tHouse', 'surface', 4.5],
+  ['tLand', 'surface', 4.5],
+  ['tOffice', 'surface', 4.5],
+  ['tCommercial', 'surface', 4.5],
+  ['tBuilding', 'surface', 4.5],
 ];
 
 /** 4px base spacing scale. Keys are multiples of 4px. */
@@ -149,7 +213,8 @@ export const space = {
   20: '80px',
 } as const;
 
-export const radius = { sm: '8px', md: '12px', lg: '16px', pill: '999px' } as const;
+/** Azul: controls 14, cards 22, glass panels 28. */
+export const radius = { sm: '14px', md: '22px', lg: '28px', xl: '32px', pill: '999px' } as const;
 
 export const font = {
   brand: "'Manrope Variable', Manrope, 'Inter Variable', Inter, system-ui, sans-serif",
@@ -175,10 +240,10 @@ export const text = {
 export const weight = { regular: 400, medium: 500, semibold: 600, bold: 700 } as const;
 
 export const motion = {
-  fast: '120ms',
-  base: '180ms',
-  slow: '240ms',
-  ease: 'cubic-bezier(0.2, 0, 0, 1)',
+  fast: '150ms',
+  base: '200ms',
+  slow: '280ms',
+  ease: 'cubic-bezier(0.23, 1, 0.32, 1)',
 } as const;
 
 export const breakpoints = {
@@ -195,7 +260,7 @@ export const breakpoints = {
 export const layout = {
   sidebar: '248px',
   rail: '76px',
-  bottomNav: '64px',
+  bottomNav: '68px',
   content: '1200px',
   touchTarget: '44px',
 } as const;
